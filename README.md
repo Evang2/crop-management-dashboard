@@ -1,26 +1,9 @@
-# Crop Management Dashboard🌾
+# Crop Management Dashboard
 
+An Arduino Uno R4 WiFi collects soil and weather readings. A [Flask API](backend/flask_api.py) stores the readings in SQLite and serves them to a React dashboard. A Keras model recommends a crop from nitrogen, phosphorus, potassium, temperature and humidity. Soil moisture is recorded separately.
 
-🌱 <b> A Smart Agriculture System for Data-Driven Crop Management Using IoT and AI </b>
+I built this prototype for my BSc (Hons) Computer Science thesis at the University of East London, *Smart Agriculture: A Data-Driven Decision Support System Using Arduino and AI for Optimized Crop Management*. Recommendations require field validation before agricultural use.
 
-The Crop Management Dashboard is a web-based platform designed to enhance agricultural productivity and sustainability through real-time environmental monitoring and AI-driven decision support. Developed as part of a BSc (Hons) Computer Science thesis at the University of East London, this project integrates Arduino-based sensors and machine learning to provide farmers with actionable insights for optimizing irrigation, fertilization, and crop selection.
-
-This repository contains the source code for the dashboard, including hardware configurations, backend APIs, machine learning models, and the frontend interface. The system is detailed in the thesis titled "Smart Agriculture: A Data-Driven Decision Support System Using Arduino and AI for Optimized Crop Management" by Andreas Evangeliou.
-
-### ⚠️ Disclaimer:
-This project is a prototype developed for academic purposes as part of a thesis. It is not intended for production use and should be considered experimental. Users should exercise caution and validate results before applying them in real-world agricultural settings. The system is detailed in the thesis titled "Smart Agriculture: A Data-Driven Decision Support System Using Arduino and AI for Optimized Crop Management" by Andreas Evangeliou.
-
-----------
-## Table of Contents📋 
-- Features
-- Technologies
-- Hardware
-- Installation
-- Usage
-- Project Structure
-- License
-- Contact
-----------
 ## Features🚀
 
 - <b> Real-Time Monitoring📡: </b> Collects data on soil moisture, NPK (Nitrogen, Phosphorus, Potassium) levels, temperature, and humidity using Arduino-based sensors.
@@ -82,28 +65,33 @@ cd crop-management-dashboard
 - Connect sensors to the Arduino Uno R4 as per the connection diagram in the thesis (Figure 2, Chapter 3.4.2).
 - Upload the Arduino code to the microcontroller using Arduino IDE.
 
-#### 3. Install Backend Dependencies:
-````
-cd server
-pip install -r requirements.txt
-````
+#### 3. Backend setup
 
-#### 4. Install Frontend Dependencies:
-````
+Start in the repository root. Use an isolated Python environment. The [dependency list](backend/requirements.txt) includes different TensorFlow and TensorFlow Intel versions and omits Flask-SQLAlchemy. A clean install may require resolving these dependencies.
+
+```bash
+cd backend
+python -m pip install -r requirements.txt
+python -m pip install Flask-SQLAlchemy
+```
+
+#### 4. Start the API
+
+Run from `backend` with `crop_recommendation_model.h5` and `Cropdata.csv` in that directory. The development server uses port 5001 with debugging enabled. Only run it on a trusted, isolated network.
+
+```bash
+python flask_api.py
+```
+
+#### 5. Start the dashboard
+
+Open a second terminal at the repository root.
+
+```bash
 cd frontend
 npm install
-````
-#### 5. Run the Application:
-- Start the backend server:
-````
-cd backend
-python .\flask_api.py
-````
-- Start the frontend development server:
-````
-cd frontend
 npm run dev
-````
+```
 
 #### 6. Access the Dashboard:
 - Open your browser and navigate to http://localhost:5173 (or the port specified by Vite).
